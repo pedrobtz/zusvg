@@ -1,4 +1,4 @@
-# zusvg 0.1.0
+# zusvg (development version)
 
 First release.
 
