@@ -305,7 +305,7 @@ The document's bytes and its plutosvg object live in one external pointer; the s
 - **Shape tests.** Each `as` value's class, dim and a few pinned pixels; `rasterGrob()` and `rasterImage()` draw the native output in a `png()` device, and the test reads the file back with `png::readPNG()` and compares pixels within a tolerance, since the device's bytes depend on its platform backend.
 - **Pinned hashes on CRAN.** Exact render hashes are compared under `skip_on_cran()` and in the conformance job; the tests CRAN runs compare pinned pixels within one level per channel, so an FMA difference on a CRAN machine (§8) cannot fail the check.
 - **Limits and faults.** Every class of §11 with a crafted input, the pre-scan's offsets, the loader's `NA` offset, each limit at its boundary.
-- **Fuzzing.** `fuzz/fuzz_svg.c` loads and renders at 64 by 64 under libFuzzer with the project corpus seeded; invariants: no crash, no leak, every return path destroys its objects, a document the pre-scan accepts is either loaded or refused as `zusvg_parse_error`. `fuzz/fuzz_canary.c` must crash first.
+- **Fuzzing.** `fuzz/fuzz_svg.c` loads and renders at 64 by 64 under libFuzzer with the project corpus seeded, plus the minimised inputs of past findings in `fuzz/seeds/`; invariants: no crash, no leak, every return path destroys its objects, a document the pre-scan accepts is either loaded or refused as `zusvg_parse_error`. `fuzz/fuzz_canary.c` must crash first.
 - **Determinism.** The conformance job hashes every fixture's render on each runner and compares.
 - **Memory.** gctorture and valgrind jobs as zucbor; a test that renders 1 000 documents checks that the process's resident size does not grow (finalizers run).
 - Tests are self-sufficient, pass under `shuffle = TRUE`, stay serial, and the CRAN suite runs in under 15 s; the 1 000-document and large-surface cases call `skip_heavy()`.
@@ -381,6 +381,7 @@ Reasons where they are not in the section cited:
   - `0016-blend-defined-casts` (Stage 5): the gradient and texture float-to-int casts are defined for NaN and out-of-range values, and texture positions step in 64 bits. CI's fuzzer found a NaN gradient position.
   - `0017-render-dash-budget` (2026-10-22): D18. The dash budget moves from each path to the canvas, so one render shares it, and flattened curve segments count against it. CI's fuzzer found a 581-byte path that flattened into 37 million segments, and a `<use>` of a dashed path multiplied 0012's per-path budget (#27).
   - `0013-stroker-empty-border` (Stage 5): a NULL `memcpy()` source when stroking a one-point polygon. CI's fuzzer, on Linux x86-64, found it.
+  - `0018-arc-flat-as-line` (2026-12-23): an arc whose centre, angles or scaled radii are not finite in single precision, or whose sweep rounds to zero, is drawn as a line to its end point, as for a zero radius. A half-chord of 5e22 squared to infinity, and the NaN sweep's cast to a segment count was undefined behaviour; radii from about 1e9 drew nothing. CI's scheduled fuzzer found it (#47).
 
   Expected later:
   - from Stage 6, the one-line `STBIW_ZLIB_COMPRESS` prototype (§7);

@@ -39,7 +39,9 @@ $CC $FLAGS fuzz/fuzz_canary.c src/zsg_scan.c -o "$WORK/fuzz_canary"
 $CC $FLAGS fuzz/fuzz_svg.c src/zsg_scan.c $ZSG_VENDOR_SRCS -lm -o "$WORK/fuzz_svg"
 
 mkdir -p "$WORK/seeds" "$CORPUS" "$WORK/artifacts"
-cp tests/testthat/fixtures/*.svg "$WORK/seeds/"
+# The fixtures, and in fuzz/seeds/ the minimised inputs of past findings,
+# so that each is replayed on every run even when the cached corpus is lost.
+cp tests/testthat/fixtures/*.svg fuzz/seeds/* "$WORK/seeds/"
 
 # 1. The canary must crash.
 if "$WORK/fuzz_canary" -runs=100000 -artifact_prefix="$WORK/canary-" "$WORK/seeds" > "$WORK/canary.log" 2>&1; then

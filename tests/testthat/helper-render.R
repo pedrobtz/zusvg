@@ -11,6 +11,8 @@ render_hash <- function(r) {
 # per pixel in row-major order (x fastest), as the raster stores them.
 render_rgba <- function(r) {
   v <- as.numeric(unclass(r))
+  # 0x80000000, black at half alpha, is NA_integer_.
+  v[is.na(v)] <- 2^31
   v[v < 0] <- v[v < 0] + 2^32
   cbind(r = v %% 256, g = (v %/% 2^8) %% 256, b = (v %/% 2^16) %% 256,
         a = (v %/% 2^24) %% 256)

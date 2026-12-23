@@ -181,6 +181,16 @@ void plutovg_path_arc_to(plutovg_path_t* path, float rx, float ry, float angle, 
         th_arc += PLUTOVG_TWO_PI;
     else if(th_arc > 0.f && !sweep_flag)
         th_arc -= PLUTOVG_TWO_PI;
+    /* Too flat for single precision: a half-chord whose square overflows or
+     * a radius that shrinks the chord to nothing gives a NaN or infinite
+     * centre, whose angle the cast below cannot take, and a sweep that
+     * rounds to zero draws nothing. Either way, draw a line, as for a zero
+     * radius. */
+    if(!(isfinite(cx1) && isfinite(cy1) && isfinite(th1) && isfinite(th_arc)
+         && isfinite(rx) && isfinite(ry)) || th_arc == 0.f) {
+        plutovg_path_line_to(path, x, y);
+        return;
+    }
     plutovg_matrix_init_rotate(&matrix, angle);
     plutovg_matrix_scale(&matrix, rx, ry);
     int segments = (int)(ceilf(fabsf(th_arc / (PLUTOVG_HALF_PI + 0.001f))));
