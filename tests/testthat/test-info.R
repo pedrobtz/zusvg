@@ -33,7 +33,8 @@ test_that("zusvg_info() lists every local patch, in order", {
       "0014-stbiw-jpg-unsigned-bits",
       "0015-use-ancestor-cycle",
       "0016-blend-defined-casts",
-      "0017-render-dash-budget"
+      "0017-render-dash-budget",
+      "0018-arc-flat-as-line"
     )
   )
 })

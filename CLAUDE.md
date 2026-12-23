@@ -55,7 +55,7 @@ merged (#11, #15–#20), and Stage 7's preparation is too (#21): vignette,
 README, pkgdown, `cran-comments.md`, `Version: 0.1.0`. zufast 0.1.0 reached
 CRAN on 2026-10-21 and `Remotes:` is gone. The fuzz timeout (#27) is fixed by
 patch 0017 (#29). On 2026-10-23 the NOSUGGESTS and NOLD check legs were
-added (#30). Before submitting: a full green CI run on `main`. Seventeen patches are applied to the vendored
+added (#30). Before submitting: a full green CI run on `main`. Eighteen patches are applied to the vendored
 libraries (`tools/patches/`). Design §16 records the benchmarks, and the
 roadmap's Stage 7 table records the §19 acceptance criteria. zusvg is not on
 CRAN (crandb, 2026-11-11).
@@ -134,7 +134,8 @@ src/          init.c                          registration only
 tools/        update-plutosvg, verify-vendor, check-symbols, check-use-chain, patches/,
               plutosvg-files.txt, plutovg-files.txt, vendor-warnings.txt, fuzz-env, gate scripts
 fuzz/         fuzz_svg.c, fuzz_canary.c, probe.c (the pre-scan from the command line,
-              for run-mutation-check), svg.dict (not in the tarball)
+              for run-mutation-check), svg.dict, seeds/ (minimised past
+              findings, replayed every run; none of fuzz/ is in the tarball)
 tests/testthat/fixtures/   project corpus, resvg subsets, hashes.tsv, README.md (sources, licences)
 inst/COPYRIGHTS, LICENSE.note
 .agents/      design.md, roadmap.md
@@ -359,7 +360,7 @@ the shared `native-code.md` rules; what follows is zusvg's.
   (`PLUTOSVG_HAS_FREETYPE` undefined), no `HAVE_THREADS_H`.
 - Compile with `-DPLUTOVG_DISABLE_FONT_FACE_CACHE_LOAD`; never set
   `STBI_NO_STDIO`, which breaks `plutovg-surface.c`.
-- The patch set (design D4, `tools/patches/`), seventeen patches:
+- The patch set (design D4, `tools/patches/`), eighteen patches:
   - planned: `0001-use-depth` (`<use>` hops count against the render depth;
     `tools/check-use-chain` proves it), `0002-loader-alloc-checks`
     (plutosvg's loader allocations; plutovg's growth arrays are not
@@ -374,6 +375,7 @@ the shared `native-code.md` rules; what follows is zusvg's.
     `0013-stroker-empty-border`, `0014-stbiw-jpg-unsigned-bits`,
     `0015-use-ancestor-cycle`, `0016-blend-defined-casts`,
     `0017-render-dash-budget` (one dash budget per render, the fuzz
-    timeout of #27).
+    timeout of #27), `0018-arc-flat-as-line` (an arc too flat for single
+    precision is a line, the UBSan finding of #47).
 
   `PROVENANCE` gives each one's reason.

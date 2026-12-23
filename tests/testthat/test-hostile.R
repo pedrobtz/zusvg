@@ -131,3 +131,43 @@ test_that("a degenerate gradient or texture makes no undefined cast (0016)", {
   ))
   expect_s3_class(svg_render(lin), "nativeRaster")
 })
+
+test_that("an arc whose geometry overflows single precision is drawn as a line (0018)", {
+  # #47: plutovg_path_arc_to() squared a half-chord of 5e22, or normalised a
+  # chord by a radius of 1e30, to a NaN centre, and cast the NaN angle to an
+  # int segment count (UBSan float-cast-overflow). The fuzzer's input packs
+  # the flags: "A6 6 0 1 0 99999999999999e9 2". Since 0018 such an arc is a
+  # straight line to its end point, as a zero radius is.
+  stroked <- function(d) {
+    svg_text(sprintf('<path d="%s" fill="none" stroke="#000" stroke-width="2"/>', d),
+             'width="20" height="10"')
+  }
+  line <- svg_render(stroked("M4 5 L1e23 5"))
+  fuzz <- svg_render(stroked("M4 5A6 6 0 1099999999999999e9 5"))
+  expect_identical(render_hash(fuzz), render_hash(line))
+  expect_pixel(fuzz, 15, 5, c(0, 0, 0, 255))
+  expect_pixel(fuzz, 2, 5, c(0, 0, 0, 0))
+  expect_pixel(fuzz, 15, 2, c(0, 0, 0, 0))
+
+  # A radius of 1e30 over a chord of 12: the true arc is that line, so the
+  # line is the oracle as well as the fallback.
+  big_r <- svg_render(stroked("M4 5 A1e30 1e30 0 0 1 16 5"))
+  expect_identical(render_hash(big_r), render_hash(svg_render(stroked("M4 5 L16 5"))))
+  expect_pixel(big_r, 10, 5, c(0, 0, 0, 255))
+  # A radius of 1e12 stays finite but rounded the sweep to zero, so nothing
+  # was drawn.
+  flat <- svg_render(stroked("M4 5 A1e12 1e12 0 0 1 16 5"))
+  expect_identical(render_hash(flat), render_hash(svg_render(stroked("M4 5 L16 5"))))
+  # An ordinary arc is still an arc: it leaves the chord's midpoint bare.
+  arc <- svg_render(stroked("M4 5 A6 6 0 0 1 16 5"))
+  expect_pixel(arc, 10, 5, c(0, 0, 0, 0))
+  expect_pixel(arc, 5, 4, c(0, 0, 0, 255))
+
+  # A relative end point that sums to infinity: the same line as "h".
+  far <- svg_render(stroked("M3e38 5 a6 6 0 1 0 3e38 0 M4 5 L10 5"))
+  expect_identical(render_hash(far),
+                   render_hash(svg_render(stroked("M3e38 5 h3e38 M4 5 L10 5"))))
+
+  # The measuring path parses the arc too, as the fuzzer's trace did.
+  expect_type(svg_extents(stroked("M4 5A6 6 0 1099999999999999e9 5")), "double")
+})
