@@ -313,7 +313,7 @@ Reusable workflows from `pedrobtz/r-actions`. The scaffold's `R-CMD-check.yaml` 
 
 ## Stage 7 — pkgdown site, vignette, CRAN · S
 
-**Status:** preparation done 2026-10-08 (#21). zufast 0.1.0 reached CRAN on 2026-10-21, and on 2026-10-22 `Remotes:` was removed and Windows R-devel added to the check runners; the fuzz timeout (#27) was fixed by patch 0017 (#29). The submission waits for a full green CI run on `main`.
+**Status:** done 2026-12-23 (#10). On 2026-12-23 the stage's CRAN-only parts were dropped, because 0.1.0 goes to r-universe first (`pedrobtz/packages:r-universe-plan.md`, Stage 13): the submission, the `--as-cran --run-donttest` run, the `cran-extrachecks` and `review-cran-submission` skills run as a submission step, the `v0.1.0` tag, the GitHub release, the `0.1.0.9000` bump and closing the parent issue. They move to a later CRAN submission, through `pkg-submit` and `cran-release.yaml`. What stays: the pkgdown site, the Get started vignette, `Version: 0.1.0` with its NEWS heading, and the `pkg-cran-review` findings that are not CRAN-only. Earlier: preparation done 2026-10-08 (#21); zufast 0.1.0 reached CRAN on 2026-10-21, and on 2026-10-22 `Remotes:` was removed and Windows R-devel added to the check runners; the fuzz timeout (#27) was fixed by patch 0017 (#29).
 
 **Do**
 
@@ -321,9 +321,9 @@ Reusable workflows from `pedrobtz/r-actions`. The scaffold's `R-CMD-check.yaml` 
 - Remove `Remotes:`; rebuild against zufast's CRAN tarball.
 - Verify each §19 acceptance criterion in a table naming what verifies it.
 - `Version: 0.1.0` and the NEWS heading; `R CMD check --as-cran --run-donttest` 0/0/0; the `cran-extrachecks` and `review-cran-submission` skills.
-- Submit. After acceptance: tag `v0.1.0`, GitHub release, bump to `0.1.0.9000`, close the parent issue.
+- ~~Submit. After acceptance: tag `v0.1.0`, GitHub release, bump to `0.1.0.9000`, close the parent issue.~~ Moved to a later CRAN submission (see **Status:**).
 
-**Exit:** on CRAN.
+**Exit:** the site builds, Get started runs, and `Version: 0.1.0` is set on `main` (was: on CRAN).
 
 **Done in the preparation pull request**
 
@@ -333,11 +333,11 @@ Reusable workflows from `pedrobtz/r-actions`. The scaffold's `R-CMD-check.yaml` 
 
 - `Version: 0.1.0` and the NEWS heading are set. The `review-cran-submission` review was run: an `--as-cran` check of the built tarball shows only the zufast blocker and the new-submission notice, the URLs check clean, and the spelling is clean.
 
-**Left for the submission:**
+**Left for a later CRAN submission:**
 
 - ~~remove `Remotes:` and rebuild against zufast's CRAN tarball~~ (2026-10-22: `--as-cran` against zufast 0.1.0 from CRAN shows only the new-submission notice);
 - run `--as-cran --run-donttest`, then the `cran-extrachecks` and `review-cran-submission` skills;
-- submit, then tag.
+- submit, then tag (not done: 0.1.0 goes to r-universe first).
 
 **§19 acceptance criteria and what verifies each** (2026-10-08):
 

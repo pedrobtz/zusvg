@@ -47,13 +47,15 @@ mutation check and classed conditions.
 
 ## Current state
 
-**2026-10-22: 0.1.0 is ready to submit once CI is green.** Stages 0–6 are
+**2026-12-23: 0.1.0 is ready for r-universe.** Stage 7 (#10) dropped its
+CRAN-only parts (submission, tag, release, `.9000` bump), which move to a
+later CRAN submission, and shipped Get started and `Version: 0.1.0`.
+Earlier, 2026-10-22: 0.1.0 was ready to submit once CI was green. Stages 0–6 are
 merged (#11, #15–#20), and Stage 7's preparation is too (#21): vignette,
 README, pkgdown, `cran-comments.md`, `Version: 0.1.0`. zufast 0.1.0 reached
 CRAN on 2026-10-21 and `Remotes:` is gone. The fuzz timeout (#27) is fixed by
 patch 0017 (#29). On 2026-10-23 the NOSUGGESTS and NOLD check legs were
-added (#30). Before submitting: a full green CI run on `main`. Stage 7 (#10)
-stays open until CRAN accepts. Seventeen patches are applied to the vendored
+added (#30). Before submitting: a full green CI run on `main`. Seventeen patches are applied to the vendored
 libraries (`tools/patches/`). Design §16 records the benchmarks, and the
 roadmap's Stage 7 table records the §19 acceptance criteria. zusvg is not on
 CRAN (crandb, 2026-11-11).
