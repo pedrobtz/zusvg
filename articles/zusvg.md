@@ -1,4 +1,4 @@
-# Icons, logos and annotations with zusvg
+# Get started with zusvg
 
 zusvg draws SVG icons and logos to pixels with two small C libraries
 compiled into the package, so it needs no system library. It draws
@@ -7,6 +7,11 @@ and JPEG images, and the colours you give it; it does not draw text,
 filters, masks, patterns, markers, CSS style sheets or clip paths. Those
 are what icons rarely use and plots and diagrams often do: for those,
 use `rsvg` or `magick`.
+
+In this article we render one icon, cut a sheet of icons, recolour them,
+put an icon on a plot and write PNG files. After it you can turn an SVG
+document into pixels and know what the package leaves out. Limits on
+untrusted input and the full argument lists are in the reference.
 
 ``` r
 
@@ -75,7 +80,7 @@ for (i in seq_along(icons)) rasterImage(icons[[i]], (i - 1) / 3 + 0.05, 0.1, i /
 par(op)
 ```
 
-## Recolouring with a palette
+### Recolouring with a palette
 
 `var(--name)` in a fill or stroke is answered from `palette`, a named
 character vector, so one sheet serves several themes.
@@ -177,3 +182,28 @@ r <- tryCatch(svg_render(label), zusvg_text_skipped = function(w) conditionMessa
 r
 #> [1] "1 text element will not render: zusvg does not draw text"
 ```
+
+The most likely mistake is a document that is not SVG at all. The error
+has a class, `zusvg_parse_error`, so code can tell it from the others:
+
+``` r
+
+svg_render("<html><body>not an icon</body></html>")
+#> Error in `svg_render()`:
+#> ! not an SVG document plutosvg can load: malformed at byte 12
+```
+
+## Where next
+
+- [Reference
+  index](https://pedrobtz.github.io/zusvg/reference/index.html): every
+  function with its arguments and return value.
+- [`?svg_load`](https://pedrobtz.github.io/zusvg/reference/svg_load.md):
+  load a document once and render it many times, and the limits that
+  guard untrusted input.
+- [`?svg_render`](https://pedrobtz.github.io/zusvg/reference/svg_render.md):
+  surfaces, `as = "array"` and `"raw"`, backgrounds and `id`.
+- [`?"zusvg-conditions"`](https://pedrobtz.github.io/zusvg/reference/zusvg-conditions.md):
+  the condition classes to catch.
+- [`?zusvg_info`](https://pedrobtz.github.io/zusvg/reference/zusvg_info.md):
+  the bundled library versions, patches and limits.

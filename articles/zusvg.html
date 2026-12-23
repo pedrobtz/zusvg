@@ -4,12 +4,16 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Icons, logos and annotations with zusvg • zusvg</title>
+<title>Get started with zusvg • zusvg</title>
 <script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Icons, logos and annotations with zusvg">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Get started with zusvg">
+<meta name="description" content="Render an SVG icon to pixels, cut an icon sheet, recolour it, annotate a plot and write PNG files.
+">
+<meta property="og:description" content="Render an SVG icon to pixels, cut an icon sheet, recolour it, annotate a plot and write PNG files.
+">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -19,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">zusvg</a>
 
-    <small class="nav-text text-danger me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Unreleased version">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -50,7 +54,7 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
-      <h1>Icons, logos and annotations with zusvg</h1>
+      <h1>Get started with zusvg</h1>
             
       
       <small class="dont-index">Source: <a href="https://github.com/pedrobtz/zusvg/blob/main/vignettes/zusvg.Rmd" class="external-link"><code>vignettes/zusvg.Rmd</code></a></small>
@@ -67,6 +71,10 @@ colours you give it; it does not draw text, filters, masks, patterns,
 markers, CSS style sheets or clip paths. Those are what icons rarely use
 and plots and diagrams often do: for those, use <code>rsvg</code> or
 <code>magick</code>.</p>
+<p>In this article we render one icon, cut a sheet of icons, recolour
+them, put an icon on a plot and write PNG files. After it you can turn
+an SVG document into pixels and know what the package leaves out. Limits
+on untrusted input and the full argument lists are in the reference.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://pedrobtz.github.io/zusvg/">zusvg</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
@@ -116,10 +124,9 @@ crops to the element’s extents.</p>
 <p><img src="zusvg_files/figure-html/sheet-1.png" class="r-plt" alt="" width="480"></p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
-</div>
-<div class="section level2">
-<h2 id="recolouring-with-a-palette">Recolouring with a palette<a class="anchor" aria-label="anchor" href="#recolouring-with-a-palette"></a>
-</h2>
+<div class="section level3">
+<h3 id="recolouring-with-a-palette">Recolouring with a palette<a class="anchor" aria-label="anchor" href="#recolouring-with-a-palette"></a>
+</h3>
 <p><code>var(--name)</code> in a fill or stroke is answered from
 <code>palette</code>, a named character vector, so one sheet serves
 several themes.</p>
@@ -132,6 +139,7 @@ several themes.</p>
 <p><img src="zusvg_files/figure-html/palette-1.png" class="r-plt" alt="" width="480"></p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">op</span><span class="op">)</span></span></code></pre></div>
+</div>
 </div>
 <div class="section level2">
 <h2 id="a-ggplot2-annotation">A ggplot2 annotation<a class="anchor" aria-label="anchor" href="#a-ggplot2-annotation"></a>
@@ -200,6 +208,34 @@ that needs them is noticed:</p>
 <span><span class="va">r</span> <span class="op">&lt;-</span> <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/svg_render.html">svg_render</a></span><span class="op">(</span><span class="va">label</span><span class="op">)</span>, zusvg_text_skipped <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">w</span><span class="op">)</span> <span class="fu"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">conditionMessage</a></span><span class="op">(</span><span class="va">w</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">r</span></span>
 <span><span class="co">#&gt; [1] "1 text element will not render: zusvg does not draw text"</span></span></code></pre></div>
+<p>The most likely mistake is a document that is not SVG at all. The
+error has a class, <code>zusvg_parse_error</code>, so code can tell it
+from the others:</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/svg_render.html">svg_render</a></span><span class="op">(</span><span class="st">"&lt;html&gt;&lt;body&gt;not an icon&lt;/body&gt;&lt;/html&gt;"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00; font-weight: bold;">Error</span><span style="font-weight: bold;"> in `svg_render()`:</span></span></span>
+<span><span class="co">#&gt; <span style="color: #BBBB00;">!</span> not an SVG document plutosvg can load: malformed at byte 12</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="where-next">Where next<a class="anchor" aria-label="anchor" href="#where-next"></a>
+</h2>
+<ul>
+<li>
+<a href="https://pedrobtz.github.io/zusvg/reference/index.html">Reference
+index</a>: every function with its arguments and return value.</li>
+<li>
+<code><a href="../reference/svg_load.html">?svg_load</a></code>: load a document once and render it many
+times, and the limits that guard untrusted input.</li>
+<li>
+<code><a href="../reference/svg_render.html">?svg_render</a></code>: surfaces, <code>as = "array"</code> and
+<code>"raw"</code>, backgrounds and <code>id</code>.</li>
+<li>
+<code><a href="../reference/zusvg-conditions.html">?"zusvg-conditions"</a></code>: the condition classes to
+catch.</li>
+<li>
+<code><a href="../reference/zusvg_info.html">?zusvg_info</a></code>: the bundled library versions, patches and
+limits.</li>
+</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

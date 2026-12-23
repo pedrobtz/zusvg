@@ -53,9 +53,17 @@ checks untrusted input under limits on size, element count, nesting and
 embedded images before the renderer sees a byte;
 [`svg_elements()`](https://pedrobtz.github.io/zusvg/reference/svg_elements.md)
 and `svg_render(id = )` cut an icon sheet into icons; and `palette`
-answers CSS [`var()`](https://rdrr.io/r/stats/cor.html) colours. See the
-vignette,
-[`vignette("zusvg")`](https://pedrobtz.github.io/zusvg/articles/zusvg.md).
+answers CSS [`var()`](https://rdrr.io/r/stats/cor.html) colours. Get
+started shows each of them.
+
+## Learn more
+
+- [Get started](https://pedrobtz.github.io/zusvg/articles/zusvg.html):
+  render an icon, cut an icon sheet, recolour it, annotate a plot and
+  write PNG files.
+- [Reference](https://pedrobtz.github.io/zusvg/reference/index.html):
+  every function, the condition classes and the limits on untrusted
+  input.
 
 ## Licence
 
